@@ -4,7 +4,7 @@ Highlights loose bolts, nuts, and screws for **Red Life**. Fasteners glow yellow
 
 **[Download the ready-to-install mod 0.3.4](https://github.com/outbrakunion-lang/RedLife-LooseBolts/releases/download/v0.3.4/RedLifeBolts-0.3.4.zip)**
 
-Tested environment: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Mod version: **0.3.4**. This mod does not require RedLife Map.
+Tested environment: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Mod version: **0.3.4**.
 
 ## Install
 
