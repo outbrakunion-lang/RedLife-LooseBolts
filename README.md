@@ -4,7 +4,7 @@
 
 **[Скачать готовый мод 0.3.4](https://github.com/outbrakunion-lang/RedLife-LooseBolts/releases/download/v0.3.4/RedLifeBolts-0.3.4.zip)**
 
-Проверенная среда: Windows x64, Red Life на Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Версия мода: **0.3.4**. Мод не требует RedLife Map.
+Проверенная среда: Windows x64, Red Life на Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Версия мода: **0.3.4**.
 
 ## Установка
 
