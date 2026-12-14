@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RedLifeBolts</AssemblyName>
+    <GameRoot Condition="'$(GameRoot)' == ''">$(REDLIFE_GAME_ROOT)</GameRoot>
+    <Core>$(GameRoot)/BepInEx/core</Core>
+    <Interop>$(GameRoot)/BepInEx/interop</Interop>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(Core)/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(Core)/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(Core)/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(Interop)/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Interop)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Interop)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="QuickOutline.Runtime" HintPath="$(Interop)/QuickOutline.Runtime.dll" Private="false" />
+  </ItemGroup>
+</Project>

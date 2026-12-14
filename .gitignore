@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+*.suo
+*.log
+BepInEx/
+dotnet/
+winhttp.dll
+doorstop_config.ini
+*.zip
+!docs/*.zip.example
