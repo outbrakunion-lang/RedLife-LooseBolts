@@ -15,4 +15,4 @@ Tested environment: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx
 
 See [installation and removal](docs/INSTALL.md) and [release verification](docs/RELEASE.md). Source is in `src/`. The repository and mod release contain no BepInEx, Unity, or game DLLs.
 
-Game updates can change fastener mechanics. Other versions of Red Life are untested. Code is [MIT](LICENSE); see [third-party notices](docs/THIRD-PARTY.md).
+Game updates can change fastener mechanics. Code is [MIT](LICENSE); see [third-party notices](docs/THIRD-PARTY.md).
