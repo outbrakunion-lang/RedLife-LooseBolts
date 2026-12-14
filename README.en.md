@@ -2,6 +2,8 @@
 
 Highlights loose bolts, nuts, and screws for **Red Life**. Fasteners glow yellow within 4 m, including through car parts. The game's native green hover remains when aiming with a tool; yellow disappears after full tightening.
 
+![Yellow highlight on a loose wheel nut](docs/loose-bolt-highlight.png)
+
 **[Download the ready-to-install mod 0.3.4](https://github.com/outbrakunion-lang/RedLife-LooseBolts/releases/download/v0.3.4/RedLifeBolts-0.3.4.zip)**
 
 Tested environment: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Mod version: **0.3.4**.
