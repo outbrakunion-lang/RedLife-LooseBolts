@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace RedLifeBolts;
 
-[BepInPlugin("local.redlife.loosebolts", "Red Life Loose Bolts", "0.3.4")]
+[BepInPlugin("local.redlife.loosebolts", "Red Life Loose Bolts", "0.3.5")]
 public sealed class Plugin : BasePlugin
 {
     internal static ManualLogSource BoltLog;
@@ -27,6 +27,8 @@ public sealed class BoltGlow : MonoBehaviour
     private readonly Dictionary<int, HighlightedBolt> highlighted = new();
     private readonly HashSet<int> visibleIds = new();
     private readonly HashSet<int> hoveredIds = new();
+    private readonly HashSet<int> carburetorScrewIds = new();
+    private readonly HashSet<int> carburetorRendererIds = new();
     private readonly List<int> staleIds = new();
     private readonly Dictionary<int, string> screwStates = new();
     private readonly Dictionary<int, CompletedScrew> completedScrews = new();
@@ -137,6 +139,34 @@ public sealed class BoltGlow : MonoBehaviour
         }
     }
 
+    // The carburetor adjustment screw is not a fastener to tighten fully.
+    private void CollectCarburetorScrew(Bolt screw)
+    {
+        if (!screw) return;
+        carburetorScrewIds.Add(screw.GetInstanceID());
+        if (screw.meshRenderer)
+            carburetorRendererIds.Add(screw.meshRenderer.GetInstanceID());
+    }
+
+    private void RefreshCarburetorScrews()
+    {
+        carburetorScrewIds.Clear();
+        carburetorRendererIds.Clear();
+        var vehicles = UnityEngine.Object.FindObjectsByType<VehicleCondition>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var vehicle in vehicles)
+        {
+            if (!vehicle) continue;
+            CollectCarburetorScrew(vehicle.carbScrew);
+            CollectCarburetorScrew(vehicle.sceneCarbScrew);
+        }
+    }
+
+    private bool IsCarburetorScrew(Bolt bolt)
+    {
+        return bolt && (carburetorScrewIds.Contains(bolt.GetInstanceID()) ||
+            (bolt.meshRenderer && carburetorRendererIds.Contains(bolt.meshRenderer.GetInstanceID())));
+    }
+
     private void Update()
     {
         if (Time.unscaledTime < nextScan) return;
@@ -152,6 +182,7 @@ public sealed class BoltGlow : MonoBehaviour
             var playerPos = player.transform.position;
             visibleIds.Clear();
             hoveredIds.Clear();
+            RefreshCarburetorScrews();
             var wrenchObjects = UnityEngine.Object.FindObjectsByType<Wrench>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             foreach (var wrench in wrenchObjects)
                 if (wrench && wrench.activeBolt && wrench.activeBolt.meshRenderer)
@@ -161,6 +192,8 @@ public sealed class BoltGlow : MonoBehaviour
             var bolts = UnityEngine.Object.FindObjectsByType<Bolt>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (var bolt in bolts)
             {
+                // Leave the game's normal tool interaction and material untouched.
+                if (IsCarburetorScrew(bolt)) continue;
                 if (bolt && bolt.isScrew && bolt.meshRenderer &&
                     Vector3.Distance(bolt.meshRenderer.bounds.center, playerPos) <= Radius)
                 {
@@ -211,7 +244,7 @@ public sealed class BoltGlow : MonoBehaviour
                 if (!visibleIds.Contains(item.Key))
                 {
                     DetachHighlight(item.Value);
-                    if (item.Value.Bolt && item.Value.Bolt.isScrew &&
+                    if (item.Value.Bolt && !IsCarburetorScrew(item.Value.Bolt) && item.Value.Bolt.isScrew &&
                         item.Value.Bolt.MaxStage > 0 && item.Value.Bolt.Stage >= item.Value.Bolt.MaxStage)
                         completedScrews[item.Key] = new CompletedScrew
                         {
@@ -227,7 +260,7 @@ public sealed class BoltGlow : MonoBehaviour
             foreach (var item in completedScrews)
             {
                 var screw = item.Value;
-                if (!screw.Bolt || !screw.Renderer || screw.Bolt.Stage < screw.Bolt.MaxStage)
+                if (!screw.Bolt || !screw.Renderer || IsCarburetorScrew(screw.Bolt) || screw.Bolt.Stage < screw.Bolt.MaxStage)
                 {
                     staleIds.Add(item.Key);
                     continue;
@@ -262,5 +295,7 @@ public sealed class BoltGlow : MonoBehaviour
         highlighted.Clear();
         completedScrews.Clear();
         reportedRecoveredScrews.Clear();
+        carburetorScrewIds.Clear();
+        carburetorRendererIds.Clear();
     }
 }
