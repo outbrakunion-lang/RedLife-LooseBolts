@@ -6,7 +6,9 @@ Highlights loose bolts, nuts, and screws for **Red Life**. Fasteners glow yellow
 
 **[Download the ready-to-install mod 0.3.4](https://github.com/outbrakunion-lang/RedLife-LooseBolts/releases/download/v0.3.4/RedLifeBolts-0.3.4.zip)**
 
-Tested environment: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793. Mod version: **0.3.4**.
+**Source version: 0.3.5.** The carburetor adjustment screw (`carbScrew` and `sceneCarbScrew`) is excluded from yellow highlighting; other fasteners are unchanged. The 0.3.5 DLL has not yet been built or published. The link above points to the latest packaged release, 0.3.4, which does not include this fix.
+
+Tested environment for release 0.3.4: Windows x64, Red Life on Unity 6000.3.23f1 (IL2CPP), BepInEx 6.0.0-be.793.
 
 ## Install
 
